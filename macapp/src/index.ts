@@ -168,35 +168,37 @@ const updateURL = `https://ollama.com/api/update?os=${process.platform}&arch=${
 
 let latest = ''
 async function isNewReleaseAvailable() {
-  try {
-    const response = await fetch(updateURL)
+  return false
+  // Disable auto update
+  // try {
+  //   const response = await fetch(updateURL)
 
-    if (!response.ok) {
-      return false
-    }
+  //   if (!response.ok) {
+  //     return false
+  //   }
 
-    if (response.status === 204) {
-      return false
-    }
+  //   if (response.status === 204) {
+  //     return false
+  //   }
 
-    const data = await response.json()
+  //   const data = await response.json()
 
-    const url = data?.url
-    if (!url) {
-      return false
-    }
+  //   const url = data?.url
+  //   if (!url) {
+  //     return false
+  //   }
 
-    if (latest === url) {
-      return false
-    }
+  //   if (latest === url) {
+  //     return false
+  //   }
 
-    latest = url
+  //   latest = url
 
-    return true
-  } catch (error) {
-    logger.error(`update check failed - ${error}`)
-    return false
-  }
+  //   return true
+  // } catch (error) {
+  //   logger.error(`update check failed - ${error}`)
+  //   return false
+  // }
 }
 
 async function checkUpdate() {
